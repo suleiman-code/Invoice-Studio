@@ -1,16 +1,71 @@
-# React + Vite
+# Invoice Studio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Invoice Studio is a client-side invoice generator built with React + Vite. It provides a polished dark-themed invoice editor and printable A4 preview, with PDF export and local draft management.
 
-Currently, two official plugins are available:
+Important: this fork runs in dark mode only (light mode removed).
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Highlights
 
-## React Compiler
+- Dark-first invoice editor with multiple visual themes (Classic, Modern, Teal, Rose)
+- Bilingual (English + Urdu) with RTL support for Urdu
+- Live A4 preview suitable for printing and PDF export
+- Export invoices to multi-page PDF using `html2canvas` + `jsPDF`
+- Local autosave and draft management via `localStorage`
+- Line items with per-item tax, subtotal, discount (flat or percent), and grand total
+- Upload a sender logo (stored as Data URL in memory / localStorage)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech Stack
 
-## Expanding the ESLint configuration
+- React 19
+- Vite 8
+- Tailwind CSS
+- jsPDF
+- html2canvas
+- lucide-react (icons)
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Local Development
+
+1. Install dependencies:
+
+```bash
+npm install
+```
+
+2. Run the dev server (opens at `http://localhost:5174/` if 5173 is busy):
+
+```bash
+npm run dev -- --host
+```
+
+## Project Structure
+
+- `src/App.jsx` — main application: form, preview, export, themes and drafts logic
+- `src/main.jsx` — React bootstrap
+- `src/index.css` — Tailwind utilities and custom styles
+- `public/` — static assets (icons, favicon)
+
+## Notes & Limitations
+
+- This app is client-only. Drafts and autosave are stored in the browser `localStorage` (no backend sync).
+- Urdu font support is provided via Google Fonts during PDF export; offline PDF export may fail without network access.
+- Print option (direct print dialog) was removed; use the built-in PDF export button instead.
+- Dark mode is enforced in this build — the UI always uses the dark theme variant.
+
+## How to contribute / push changes
+
+If you want to push this local project to a remote GitHub repository, set the remote and push:
+
+```bash
+git remote add origin https://github.com/suleiman-code/Invoice-Studio.git
+git branch -M main
+git add .
+git commit -m "Update README and force dark mode"
+git push -u origin main
+```
+
+If your repository uses a different default branch name, replace `main` accordingly. Pushing may prompt for credentials or require a personal access token.
+
+---
+
+If you want, I can commit these changes and push them to your repository now. Provide access (or run the push commands locally) if needed.
+

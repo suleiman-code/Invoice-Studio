@@ -5,24 +5,85 @@ import {
   Building2, Mail, Phone, MapPin, Upload, Plus, Trash2,
   Download, Save, FolderOpen, FilePlus, Hash,
   Percent, Tag, FileText, CreditCard, CheckCircle2, XCircle, Clock,
-  AlertTriangle, X, Calendar
+  AlertTriangle, X, Calendar, Sun, Moon
 } from 'lucide-react'
 
 const THEMES = {
   classic: {
-    name: 'Classic', primary: '#0f1623', accent: '#f97316', accentLight: '#fed7aa',
-    text: '#1A1A2E', bg: '#FFFFFF', sidebar: '#0f1623', sidebarCard: '#151f31',
-    sidebarMuted: '#1a2740', tableBorder: '#E2E8F0', tableHead: '#FFF7ED',
+    name: 'Classic',
+    dark: {
+      primary: '#0f1623', accent: '#f97316', accentLight: '#fed7aa',
+      text: '#ffffff', bg: '#0f1623', sidebar: '#0f1623',
+      sidebarCard: '#151f31', sidebarMuted: '#1a2740',
+      tableBorder: '#334155', tableHead: '#1e293b',
+      headerBg: '#0b101c', previewBg: '#0a0e17', actionBarBg: 'rgba(11,16,28,0.85)',
+      borderColor: 'rgba(255,255,255,0.06)', mutedText: '#9CA3AF',
+    },
+    light: {
+      primary: '#ffffff', accent: '#f97316', accentLight: '#fed7aa',
+      text: '#1e293b', bg: '#f8fafc', sidebar: '#f1f5f9',
+      sidebarCard: '#ffffff', sidebarMuted: '#94a3b8',
+      tableBorder: '#E2E8F0', tableHead: '#FFF7ED',
+      headerBg: '#e2e8f0', previewBg: '#f1f5f9', actionBarBg: 'rgba(226,232,240,0.85)',
+      borderColor: 'rgba(0,0,0,0.08)', mutedText: '#6B7280',
+    },
   },
   modern: {
-    name: 'Modern', primary: '#0c0f1a', accent: '#f59e0b', accentLight: '#fde68a',
-    text: '#1A1A2E', bg: '#FFFFFF', sidebar: '#0c0f1a', sidebarCard: '#141828',
-    sidebarMuted: '#1c2137', tableBorder: '#E2E8F0', tableHead: '#FFFBEB',
+    name: 'Modern',
+    dark: {
+      primary: '#0c0f1a', accent: '#f59e0b', accentLight: '#fde68a',
+      text: '#ffffff', bg: '#0c0f1a', sidebar: '#0c0f1a',
+      sidebarCard: '#141828', sidebarMuted: '#1c2137',
+      tableBorder: '#334155', tableHead: '#1e293b',
+      headerBg: '#080a12', previewBg: '#080b14', actionBarBg: 'rgba(8,10,18,0.85)',
+      borderColor: 'rgba(255,255,255,0.06)', mutedText: '#9CA3AF',
+    },
+    light: {
+      primary: '#ffffff', accent: '#f59e0b', accentLight: '#fde68a',
+      text: '#1e293b', bg: '#fffbeb', sidebar: '#fef3c7',
+      sidebarCard: '#ffffff', sidebarMuted: '#94a3b8',
+      tableBorder: '#E2E8F0', tableHead: '#FFFBEB',
+      headerBg: '#fde68a', previewBg: '#fffbeb', actionBarBg: 'rgba(253,230,138,0.85)',
+      borderColor: 'rgba(0,0,0,0.08)', mutedText: '#6B7280',
+    },
   },
-  minimal: {
-    name: 'Minimal', primary: '#0a0a0a', accent: '#525252', accentLight: '#d4d4d4',
-    text: '#171717', bg: '#FAFAFA', sidebar: '#0a0a0a', sidebarCard: '#141414',
-    sidebarMuted: '#1a1a1a', tableBorder: '#D4D4D4', tableHead: '#F5F5F5',
+  teal: {
+    name: 'Teal',
+    dark: {
+      primary: '#0d1a1a', accent: '#14b8a6', accentLight: '#5eead4',
+      text: '#ffffff', bg: '#0d1a1a', sidebar: '#0d1a1a',
+      sidebarCard: '#132a28', sidebarMuted: '#183534',
+      tableBorder: '#334155', tableHead: '#132a28',
+      headerBg: '#071212', previewBg: '#071212', actionBarBg: 'rgba(7,18,18,0.85)',
+      borderColor: 'rgba(255,255,255,0.06)', mutedText: '#9CA3AF',
+    },
+    light: {
+      primary: '#ffffff', accent: '#14b8a6', accentLight: '#5eead4',
+      text: '#1e293b', bg: '#f0fdfa', sidebar: '#ccfbf1',
+      sidebarCard: '#ffffff', sidebarMuted: '#94a3b8',
+      tableBorder: '#E2E8F0', tableHead: '#ccfbf1',
+      headerBg: '#99f6e4', previewBg: '#f0fdfa', actionBarBg: 'rgba(153,246,228,0.85)',
+      borderColor: 'rgba(0,0,0,0.08)', mutedText: '#6B7280',
+    },
+  },
+  rose: {
+    name: 'Rose',
+    dark: {
+      primary: '#1a0f12', accent: '#f43f5e', accentLight: '#fda4af',
+      text: '#ffffff', bg: '#1a0f12', sidebar: '#1a0f12',
+      sidebarCard: '#2a1620', sidebarMuted: '#351a22',
+      tableBorder: '#334155', tableHead: '#2a1620',
+      headerBg: '#120a0c', previewBg: '#120a0c', actionBarBg: 'rgba(18,10,12,0.85)',
+      borderColor: 'rgba(255,255,255,0.06)', mutedText: '#9CA3AF',
+    },
+    light: {
+      primary: '#ffffff', accent: '#f43f5e', accentLight: '#fda4af',
+      text: '#1e293b', bg: '#fff1f2', sidebar: '#ffe4e6',
+      sidebarCard: '#ffffff', sidebarMuted: '#94a3b8',
+      tableBorder: '#E2E8F0', tableHead: '#ffe4e6',
+      headerBg: '#fecdd3', previewBg: '#fff1f2', actionBarBg: 'rgba(254,205,211,0.85)',
+      borderColor: 'rgba(0,0,0,0.08)', mutedText: '#6B7280',
+    },
   },
 }
 
@@ -81,7 +142,7 @@ const LANG = {
     status: 'Status', sender: 'Sender', client: 'Client',
     details: 'Details', lineItems: 'Line Items',
     payment: 'Payment', downloadPdf: 'Download PDF',
-    preview: 'Preview', print: 'Print',
+    preview: 'Preview',
     new: 'New', save: 'Save', drafts: 'Drafts',
     addItem: 'Add Item', uploadLogo: 'Upload Logo', remove: 'Remove',
     yourName: 'Your name', company: 'Company', email: 'Email',
@@ -106,7 +167,7 @@ const LANG = {
     status: 'حیثیت', sender: 'ارسال کنندہ', client: 'موکل',
     details: 'تفصیلات', lineItems: 'اشیاء',
     payment: 'ادائیگی', downloadPdf: 'پی ڈی ایف ڈاؤن لوڈ',
-    preview: 'نمایاں', print: 'پرنٹ',
+    preview: 'نمایاں',
     new: 'نیا', save: 'محفوظ', drafts: 'مسودے',
     addItem: 'آئٹم شامل کریں', uploadLogo: 'لوگو اپ لوڈ', remove: 'ہٹائیں',
     yourName: 'آپ کا نام', company: 'کمپنی', email: 'ای میل',
@@ -182,7 +243,7 @@ function CustomSelect({ options, value, onChange, className }) {
       <button
         type="button"
         onClick={() => setOpen(!open)}
-        className="w-full flex items-center gap-2 bg-transparent border-b border-gray-600/50 text-white py-2 text-sm focus:outline-none transition-colors"
+        className={`w-full flex items-center gap-2 bg-transparent border-b py-2 text-sm focus:outline-none transition-colors text-white`}
       >
         {selected.flag && <span className="text-base leading-none">{selected.flag}</span>}
         <span className="font-mono">{selected.symbol}</span>
@@ -190,9 +251,9 @@ function CustomSelect({ options, value, onChange, className }) {
         <svg className={`ml-auto w-3 h-3 text-gray-400 transition-transform ${open ? 'rotate-180' : ''}`} fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" /></svg>
       </button>
       {open && (
-        <div className="absolute top-full left-0 right-0 mt-1 rounded-lg overflow-hidden z-50 border border-gray-700/50 shadow-2xl animate-float-up" style={{ backgroundColor: '#151f31' }}>
+        <div className="absolute top-full left-0 right-0 mt-1 rounded-lg overflow-hidden z-50 border shadow-2xl animate-float-up" style={{ backgroundColor: '#151f31', borderColor: 'rgba(255,255,255,0.08)' }}>
           {options.map((opt) => (
-            <button
+              <button
               key={opt.code}
               type="button"
               onClick={() => { onChange(opt.code); setOpen(false) }}
@@ -234,7 +295,7 @@ function FloatField({ value, onChange, onFocus, onBlur, label, icon: Icon, type,
 export default function App() {
   const [formData, setFormData] = useState(defaultFormState)
   const [themeKey, setThemeKey] = useState('classic')
-  const [darkMode, setDarkMode] = useState(true)
+  const darkMode = true
   const [language, setLanguage] = useState('en')
   const [focusedField, setFocusedField] = useState(null)
   const [draftName, setDraftName] = useState('')
@@ -243,7 +304,7 @@ export default function App() {
   const [showMobilePreview, setShowMobilePreview] = useState(false)
   const previewRef = useRef(null)
 
-  const theme = THEMES[themeKey]
+  const theme = THEMES[themeKey].dark
   const currency = getCurrency(formData.invoice.currency)
 
   const isOverdue = formData.invoice.status !== 'paid' &&
@@ -368,56 +429,6 @@ export default function App() {
     finally { setIsGenerating(false) }
   }, [formData])
 
-  const handlePrint = useCallback(async () => {
-    const element = document.getElementById('invoice-preview')
-    if (!element) return
-
-    try {
-      const canvas = await html2canvas(element, {
-        scale: 2,
-        useCORS: true,
-        allowTaint: true,
-        backgroundColor: '#ffffff',
-        width: element.scrollWidth,
-        height: element.scrollHeight,
-        windowWidth: element.scrollWidth,
-        windowHeight: element.scrollHeight,
-        logging: false,
-      })
-
-      const imgData = canvas.toDataURL('image/png')
-      const printWindow = window.open('', '_blank')
-      if (!printWindow) return
-
-      printWindow.document.write(`
-        <!DOCTYPE html>
-        <html>
-          <head>
-            <title>Invoice Print</title>
-            <style>
-              * { margin: 0; padding: 0; box-sizing: border-box; }
-              body { background: white; }
-              img { width: 100%; height: auto; display: block; }
-              @page { size: A4; margin: 0; }
-              @media print { body { margin: 0; } img { width: 100%; height: auto; page-break-inside: avoid; } }
-            </style>
-          </head>
-          <body><img src="${imgData}" /></body>
-        </html>
-      `)
-      printWindow.document.close()
-
-      printWindow.onload = () => {
-        setTimeout(() => {
-          printWindow.print()
-          printWindow.close()
-        }, 500)
-      }
-    } catch (err) {
-      console.error('Print failed:', err)
-    }
-  }, [])
-
   const saveDraft = useCallback(() => {
     const name = draftName.trim() || `Draft ${savedDrafts.length + 1}`
     const drafts = JSON.parse(localStorage.getItem('invoice_drafts') || '[]')
@@ -454,12 +465,12 @@ export default function App() {
   useEffect(() => {
     try {
       const auto = localStorage.getItem('invoice_autosave')
-      if (auto) {
+        if (auto) {
         const parsed = JSON.parse(auto)
         if (parsed.data) setFormData(parsed.data)
         if (parsed.theme) setThemeKey(parsed.theme)
         if (parsed.language) setLanguage(parsed.language)
-        if (parsed.darkMode !== undefined) setDarkMode(parsed.darkMode)
+        
       }
       const drafts = JSON.parse(localStorage.getItem('invoice_drafts') || '[]')
       setSavedDrafts(drafts)
@@ -482,11 +493,13 @@ export default function App() {
 
   const sectionTitleClass = 'text-[11px] font-bold uppercase tracking-[0.15em] mb-4 flex items-center gap-2.5'
   const sidebarBg = theme.sidebar
-  const sidebarText = 'text-white'
-  const sidebarMuted = 'text-gray-400'
-  const sidebarInput = 'text-white border-gray-600/30'
+  const sidebarText = darkMode ? 'text-white' : 'text-gray-800'
+  const sidebarMuted = darkMode ? 'text-gray-400' : 'text-gray-500'
+  const sidebarInput = darkMode ? 'text-white border-gray-600/30' : 'text-gray-800 border-gray-300'
   const sidebarCard = theme.sidebarCard
-  const sidebarCardBorder = 'border-gray-700/30'
+  const sidebarCardBorder = darkMode ? 'border-gray-700/30' : 'border-gray-200'
+  const subtleCardBg = theme.text === '#ffffff' ? 'rgba(255,255,255,0.03)' : 'rgba(0,0,0,0.02)'
+  const draftHoverClass = theme.text === '#ffffff' ? 'hover:bg-gray-700/30' : 'hover:bg-gray-100'
 
   const statusPills = [
     { value: 'draft', color: '#6B7280', bg: 'bg-gray-500/15', dot: 'bg-gray-500' },
@@ -498,14 +511,14 @@ export default function App() {
   }
 
   return (
-    <div className="h-screen w-screen overflow-hidden flex grain" style={{ fontFamily: "'DM Sans', system-ui, sans-serif", background: darkMode ? '#0f1623' : '#f8fafc', color: darkMode ? '#ffffff' : '#1e293b', transition: 'all 0.3s ease' }}>
+    <div className="h-screen w-screen overflow-hidden flex grain" style={{ fontFamily: "'DM Sans', system-ui, sans-serif", background: theme.bg, color: theme.text, transition: 'all 0.3s ease' }}>
       {/* ===== SIDEBAR FORM ===== */}
       <div className={`form-panel ${showMobilePreview ? 'hidden' : 'flex'} lg:flex flex-col w-full lg:w-[42%] xl:w-[38%] overflow-hidden transition-colors duration-300`} style={{ backgroundColor: sidebarBg }}>
         {/* HEADER */}
-        <div className="relative flex items-center justify-between px-5 py-3.5 shrink-0 border-b border-white/5" style={{ backgroundColor: '#0b101c' }}>
-          <div className="flex items-center gap-2.5">
+        <div className="relative flex items-center justify-between px-5 py-3.5 shrink-0 border-b" style={{ backgroundColor: theme.headerBg, borderColor: theme.borderColor }}>
+            <div className="flex items-center gap-2.5">
             <div className="w-2.5 h-2.5 rounded-full shadow-lg" style={{ backgroundColor: theme.accent, boxShadow: `0 0 8px ${theme.accent}80` }} />
-            <span className="font-heading text-lg font-bold tracking-tight text-white">Invoice</span>
+            <span className="font-heading text-lg font-bold tracking-tight" style={{ color: theme.text }}>Invoice</span>
             <span className="font-heading font-light italic text-lg text-gray-500">Studio</span>
           </div>
           <div className="flex items-center gap-2">
@@ -514,15 +527,16 @@ export default function App() {
                 key={key}
                 onClick={() => setThemeKey(key)}
                 className={`w-5 h-5 rounded-full border-2 transition-all ${themeKey === key ? 'border-orange-400 scale-110 shadow-[0_0_6px_rgba(249,115,22,0.5)]' : 'border-transparent opacity-50 hover:opacity-100'}`}
-                style={{ backgroundColor: t.accent }}
+                style={{ backgroundColor: t.dark.accent }}
                 title={t.name}
               />
             ))}
 
-            <div className="w-px h-4" style={{ backgroundColor: 'rgba(255,255,255,0.1)' }} />
+            <div className="w-px h-4" style={{ backgroundColor: theme.borderColor }} />
+            
             <button
               onClick={() => setLanguage(language === 'en' ? 'ur' : 'en')}
-              className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wider transition-all uppercase border ${language === 'ur' ? 'bg-orange-500/20 text-orange-400 border-orange-500/30' : 'text-gray-400 border-gray-600 hover:text-white hover:border-gray-400'}`}
+              className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wider transition-all uppercase border ${language === 'ur' ? 'bg-orange-500/20 text-orange-400 border-orange-500/30' : (darkMode ? 'text-gray-400 border-gray-600 hover:text-white hover:border-gray-400' : 'text-gray-500 border-gray-300 hover:text-gray-800 hover:border-gray-500')}`}
             >
               {language === 'en' ? 'EN' : 'اردو'}
             </button>
@@ -581,7 +595,7 @@ export default function App() {
                     </button>
                   </div>
                 ) : (
-                  <label className={`flex flex-col items-center justify-center mt-2 border-2 border-dashed rounded-xl py-4 px-3 cursor-pointer transition-all hover:border-orange-500/50 ${'border-gray-600/30'}`}>
+                  <label className={`flex flex-col items-center justify-center mt-2 border-2 border-dashed rounded-xl py-4 px-3 cursor-pointer transition-all hover:border-orange-500/50 ${darkMode ? 'border-gray-600/30' : 'border-gray-300'}`}>
                     <Upload size={18} className="text-gray-500 mb-1.5" />
                     <span className="text-[11px] text-gray-500">{tr(language, 'logoDrop')}</span>
                     <input type="file" accept="image/*" onChange={handleLogoUpload} className="hidden" />
@@ -623,9 +637,9 @@ export default function App() {
                   <label className={`text-[10px] uppercase tracking-widest mb-1 block ${sidebarMuted}`}>{tr(language, 'issueDate')}</label>
                   <div className="relative">
                     <Calendar size={14} className="absolute left-0 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none" />
-                    <input type="date" value={formData.invoice.issueDate} onChange={(e) => setField('invoice', 'issueDate', e.target.value)} className="w-full bg-transparent border-b border-gray-600/30 py-1.5 pl-5 pr-1 text-sm text-white focus:outline-none focus:border-orange-500 transition-all [color-scheme:dark] [&::-webkit-calendar-picker-indicator]:invert [&::-webkit-calendar-picker-indicator]:opacity-80 [&::-webkit-calendar-picker-indicator]:cursor-pointer [&::-webkit-calendar-picker-indicator]:scale-125 [&::-webkit-calendar-picker-indicator]:hover:opacity-100 [&::-webkit-calendar-picker-indicator]:hover:brightness-125" />
+                    <input type="date" value={formData.invoice.issueDate} onChange={(e) => setField('invoice', 'issueDate', e.target.value)} className={`w-full bg-transparent border-b py-1.5 pl-5 pr-1 text-sm focus:outline-none focus:border-orange-500 transition-all ${sidebarInput} ${darkMode ? '[color-scheme:dark] [&::-webkit-calendar-picker-indicator]:invert' : '[color-scheme:light]'}`} />
 
-                    <input type="date" value={formData.invoice.dueDate} onChange={(e) => setField('invoice', 'dueDate', e.target.value)} className="w-full bg-transparent border-b border-gray-600/30 py-1.5 pl-5 pr-1 text-sm text-white focus:outline-none focus:border-orange-500 transition-all [color-scheme:dark] [&::-webkit-calendar-picker-indicator]:invert [&::-webkit-calendar-picker-indicator]:opacity-80 [&::-webkit-calendar-picker-indicator]:cursor-pointer [&::-webkit-calendar-picker-indicator]:scale-125 [&::-webkit-calendar-picker-indicator]:hover:opacity-100 [&::-webkit-calendar-picker-indicator]:hover:brightness-125" />
+                    <input type="date" value={formData.invoice.dueDate} onChange={(e) => setField('invoice', 'dueDate', e.target.value)} className={`w-full bg-transparent border-b py-1.5 pl-5 pr-1 text-sm focus:outline-none focus:border-orange-500 transition-all ${sidebarInput} ${darkMode ? '[color-scheme:dark] [&::-webkit-calendar-picker-indicator]:invert' : '[color-scheme:light]'}`} />
                   </div>
                 </div>
               </div>
@@ -646,7 +660,7 @@ export default function App() {
                 <div
                   key={item.id}
                   className="animate-slide-in rounded-xl border p-3.5 transition-all hover:shadow-md"
-                  style={{ backgroundColor: 'rgba(255,255,255,0.03)', borderColor: 'rgba(255,255,255,0.06)' }}
+                  style={{ backgroundColor: subtleCardBg, borderColor: theme.borderColor }}
                 >
                   <div className="flex items-center justify-between mb-2.5">
                     <span className="px-2 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wider" style={{ backgroundColor: theme.accent + '20', color: theme.accent }}>
@@ -692,8 +706,8 @@ export default function App() {
             <div className="h-px w-8 mb-4 rounded" style={{ backgroundColor: theme.accent, opacity: 0.5 }} />
             <div className="flex gap-3">
               <select value={formData.discount.type} onChange={(e) => setNested('discount.type', e.target.value)} className={`bg-transparent border-b py-2 text-sm focus:outline-none focus:border-orange-500 transition-colors cursor-pointer ${sidebarInput}`}>
-                <option value="flat" className="bg-gray-900">{tr(language, 'flat')} ({currency.symbol})</option>
-                <option value="percentage" className="bg-gray-900">{tr(language, 'percentage')} (%)</option>
+                <option value="flat" className={darkMode ? 'bg-gray-900' : 'bg-white'}>{tr(language, 'flat')} ({currency.symbol})</option>
+                <option value="percentage" className={darkMode ? 'bg-gray-900' : 'bg-white'}>{tr(language, 'percentage')} (%)</option>
               </select>
               <input type="number" min="0" step="0.01" value={formData.discount.value} onChange={(e) => setNested('discount.value', Number(e.target.value) || 0)} className={`flex-1 bg-transparent border-b py-2 text-sm focus:outline-none focus:border-orange-500 transition-colors ${sidebarInput}`} placeholder="0" />
             </div>
@@ -723,23 +737,23 @@ export default function App() {
 
         {/* BOTTOM ACTION BAR */}
         <div className="bottom-action-bar shrink-0 px-4 py-3 flex items-center gap-2 flex-wrap" style={{
-          background: 'rgba(11, 16, 28, 0.85)',
+          background: theme.actionBarBg,
           backdropFilter: 'blur(12px)',
           WebkitBackdropFilter: 'blur(12px)',
-          borderTop: `1px solid ${'rgba(255,255,255,0.06)'}`,
+          borderTop: `1px solid ${theme.borderColor}`,
         }}>
-          <button onClick={newInvoice} className="flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium transition-all hover:-translate-y-0.5 hover:shadow-lg" style={{ color: '#9CA3AF' }}>
+          <button onClick={newInvoice} className="flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium transition-all hover:-translate-y-0.5 hover:shadow-lg" style={{ color: theme.mutedText }}>
             <FilePlus size={14} /> {tr(language, 'new')}
           </button>
-          <button onClick={saveDraft} className="flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium transition-all hover:-translate-y-0.5 hover:shadow-lg" style={{ color: '#9CA3AF' }}>
+          <button onClick={saveDraft} className="flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium transition-all hover:-translate-y-0.5 hover:shadow-lg" style={{ color: theme.mutedText }}>
             <Save size={14} /> {tr(language, 'save')}
           </button>
           <div className="relative">
-            <button onClick={() => setShowDrafts(!showDrafts)} className="flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium transition-all hover:-translate-y-0.5 hover:shadow-lg" style={{ color: '#9CA3AF' }}>
+            <button onClick={() => setShowDrafts(!showDrafts)} className="flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium transition-all hover:-translate-y-0.5 hover:shadow-lg" style={{ color: theme.mutedText }}>
               <FolderOpen size={14} /> {tr(language, 'drafts')} ({savedDrafts.length})
             </button>
-            {showDrafts && (
-              <div className="absolute bottom-full left-0 mb-2 w-64 rounded-xl overflow-hidden shadow-2xl border z-50 animate-float-up" style={{ backgroundColor: '#151f31', borderColor: 'rgba(255,255,255,0.1)' }}>
+              {showDrafts && (
+              <div className="absolute bottom-full left-0 mb-2 w-64 rounded-xl overflow-hidden shadow-2xl border z-50 animate-float-up" style={{ backgroundColor: theme.sidebarCard, borderColor: theme.borderColor }}>
                 <div className={`p-3 border-b ${'border-gray-700/50'}`}>
                   <input placeholder={tr(language, 'draftName')} value={draftName} onChange={(e) => setDraftName(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter') saveDraft() }} className={`w-full bg-transparent border-b py-1 text-xs focus:outline-none focus:border-orange-500 transition-colors placeholder-gray-500 ${sidebarInput}`} />
                 </div>
@@ -747,9 +761,9 @@ export default function App() {
                   <div className={`p-4 text-center text-xs ${sidebarMuted}`}>{tr(language, 'noDrafts')}</div>
                 ) : (
                   savedDrafts.map((d) => (
-                    <div key={d.name} className={`flex items-center justify-between px-3 py-2 transition-colors cursor-pointer group ${'hover:bg-gray-700/30'}`} onClick={() => loadDraft(d)}>
+                    <div key={d.name} className={`flex items-center justify-between px-3 py-2 transition-colors cursor-pointer group ${draftHoverClass}`} onClick={() => loadDraft(d)}>
                       <div>
-                        <div className={`text-xs ${'text-white'}`}>{d.name}</div>
+                        <div className="text-xs" style={{ color: theme.text }}>{d.name}</div>
                         <div className={`text-[10px] ${sidebarMuted}`}>{new Date(d.updatedAt).toLocaleDateString()}</div>
                       </div>
                       <button onClick={(e) => { e.stopPropagation(); deleteDraft(d.name) }} className={`opacity-0 group-hover:opacity-100 transition-all ${'text-gray-600 hover:text-red-400'}`}>
@@ -765,9 +779,6 @@ export default function App() {
           <button onClick={() => setShowMobilePreview(true)} className="lg:hidden flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-bold transition-all hover:-translate-y-0.5" style={{ background: `linear-gradient(135deg, ${theme.accent}, ${theme.accent}dd)`, color: '#fff' }}>
             {tr(language, 'preview')}
           </button>
-          <button onClick={handlePrint} className="flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium transition-all hover:-translate-y-0.5 hover:shadow-lg" style={{ color: '#9CA3AF' }}>
-            {tr(language, 'print')}
-          </button>
           <button onClick={exportPDF} disabled={isGenerating} className="flex items-center gap-1.5 px-4 py-2.5 rounded-lg text-xs font-bold transition-all hover:-translate-y-0.5 animate-pulse-glow disabled:opacity-50 disabled:hover:-translate-y-0" style={{ background: `linear-gradient(135deg, ${theme.accent}, ${theme.accent}cc)`, color: '#fff', boxShadow: `0 4px 15px ${theme.accent}40` }}>
             <Download size={14} /> {isGenerating ? '⏳' : tr(language, 'downloadPdf')}
           </button>
@@ -775,14 +786,11 @@ export default function App() {
       </div>
 
       {/* ===== PREVIEW PANEL ===== */}
-      <div className={`${showMobilePreview ? 'flex' : 'hidden'} lg:flex flex-col flex-1 overflow-hidden`} style={{ backgroundColor: '#0a0e17' }}>
+      <div className={`${showMobilePreview ? 'flex' : 'hidden'} lg:flex flex-col flex-1 overflow-hidden`} style={{ backgroundColor: theme.previewBg }}>
         {/* Mobile preview header */}
-        <div className="lg:hidden flex items-center justify-between px-4 py-3 no-print" style={{ backgroundColor: '#0b101c', borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
-          <button onClick={() => setShowMobilePreview(false)} className="text-sm transition-colors text-gray-400 hover:text-white">&larr; {tr(language, 'backToForm')}</button>
+        <div className="lg:hidden flex items-center justify-between px-4 py-3 no-print" style={{ backgroundColor: theme.headerBg, borderBottom: `1px solid ${theme.borderColor}` }}>
+          <button onClick={() => setShowMobilePreview(false)} className="text-sm transition-colors" style={{ color: theme.mutedText }}>&larr; {tr(language, 'backToForm')}</button>
           <div className="flex items-center gap-2">
-            <button onClick={handlePrint} className="flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-bold border transition-all border-gray-600 text-gray-300 hover:bg-gray-800">
-              {tr(language, 'print')}
-            </button>
             <button onClick={exportPDF} disabled={isGenerating} className="flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-bold transition-all disabled:opacity-50" style={{ background: `linear-gradient(135deg, ${theme.accent}, ${theme.accent}cc)`, color: '#fff' }}>
               <Download size={14} /> {isGenerating ? '⏳' : tr(language, 'downloadPdf')}
             </button>
@@ -827,7 +835,7 @@ export default function App() {
               )}
 
               {/* Header */}
-              <div className="px-8 pt-8 pb-4" style={{ backgroundColor: theme.primary }}>
+              <div className="px-8 pt-8 pb-4" style={{ backgroundColor: theme.headerBg }}>
                 <div className="flex items-start justify-between" style={{ flexDirection: language === 'ur' ? 'row-reverse' : 'row' }}>
                   <div className="flex items-center gap-4" style={{ flexDirection: language === 'ur' ? 'row-reverse' : 'row' }}>
                     {formData.sender.logo && (
@@ -892,7 +900,7 @@ export default function App() {
                   <thead>
                     <tr style={{ backgroundColor: theme.tableHead, borderBottom: `2px solid ${theme.accent}` }}>
                       {orderedCols.map((col) => (
-                        <th key={col.key} className={`py-2.5 px-3 text-[10px] uppercase font-bold ${language === 'ur' ? '' : 'tracking-widest'} ${col.numeric || language === 'ur' ? 'text-right' : 'text-left'}`} style={{ color: theme.primary }}>
+                        <th key={col.key} className={`py-2.5 px-3 text-[10px] uppercase font-bold ${language === 'ur' ? '' : 'tracking-widest'} ${col.numeric || language === 'ur' ? 'text-right' : 'text-left'}`} style={{ color: theme.text }}>
                           {tr(language, col.labelKey)}
                         </th>
                       ))}
@@ -929,7 +937,7 @@ export default function App() {
                                 break
                             }
                             return (
-                              <td key={col.key} className={cls} style={col.key === 'amount' ? { color: theme.primary } : {}} dir={col.numeric ? 'ltr' : undefined}>
+                              <td key={col.key} className={cls} style={col.key === 'amount' ? { color: theme.text } : {}} dir={col.numeric ? 'ltr' : undefined}>
                                 {content}
                               </td>
                             )
@@ -958,9 +966,9 @@ export default function App() {
                       <span className="font-mono font-medium text-red-600" dir="ltr">-{formatCurrency(discountAmount, formData.invoice.currency)}</span>
                     </div>
                   )}
-                  <div className="border-t-2 pt-2 mt-2" style={{ borderColor: theme.primary }}>
+                  <div className="border-t-2 pt-2 mt-2" style={{ borderColor: theme.borderColor }}>
                     <div className="flex justify-between text-base">
-                      <span className="font-bold" style={{ color: theme.primary }}>{tr(language, 'grandTotal')}</span>
+                      <span className="font-bold" style={{ color: theme.text }}>{tr(language, 'grandTotal')}</span>
                       <span className="font-bold font-mono text-lg" style={{ color: theme.accent }} dir="ltr"><AnimatedNumber value={grandTotal} format={(v) => formatCurrency(v, formData.invoice.currency)} /></span>
                     </div>
                   </div>
